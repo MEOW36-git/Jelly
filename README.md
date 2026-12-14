@@ -54,8 +54,11 @@ kill $(cat .jelly.pid)
 •4. Credits
 
 Thanks to [MercuryWorkshop](https://github.com/MercuryWorkshop/) for making [Scramjet](https:github.com/MercuryWorkshop/Scramjet/)
+
 Thanks to [Ryan Dahl](https://www.google.com/search?q=Ryan+Dahl&rlz=1CAUYOS_enNL1228&oq=Ryan+Dahl&gs_lcrp=EgZjaHJvbWUyBggAEEUYOdIBBzQzN2owajeoAgCwAgA&sourceid=chrome&source=chrome.ob&ie=UTF-8&safe=active&ssui=on) for making [Node.js](https://nodejs.org)
+
 Thanks to Github for making [Github Copilot](https://github.com/features/copilot)
+
 And last but absolutely not least, Thank you, Mizuki, for being in my life. You were the best.
 
 -MEOW
