@@ -1,0 +1,19 @@
+{
+  "name": "jelly-scramjet",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "bash -o pipefail -c 'node server.mjs 2>&1 | tee -a terminal.log'",
+    "stop": "node stop.mjs"
+  },
+  "dependencies": {
+    "@mercuryworkshop/bare-mux": "^2.1.9",
+    "@mercuryworkshop/epoxy-transport": "^3.0.2",
+    "@mercuryworkshop/proxy-bootstrap": "^0.0.5",
+    "@mercuryworkshop/wisp-js": "^0.5.4"
+  }
+}

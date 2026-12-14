@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#10131c">
+	<title>Jelly — Safe, Private, and Useful.</title>
+	<style>
+		:root{color-scheme:dark;--bg:#10131c;--panel:#191e2a;--panel2:#202636;--line:#2c3446;--text:#f2f4fa;--muted:#9ba5b8;--mint:#a7f3d0;--pink:#f5b5d2;--danger:#ff8f9b}
+		*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#2b354a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.5 ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+		button,input{font:inherit}button{cursor:pointer;color:inherit}.shell{max-width:1120px;margin:auto;padding:28px 30px 60px}.topbar{height:56px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:750;letter-spacing:-.03em}.logo{width:36px;height:36px;display:grid;place-items:center;background:linear-gradient(140deg,#b7f7da,#8edfc7);border-radius:13px;color:#18302d;font-size:22px;box-shadow:0 6px 24px #a7f3d033}.top-actions{display:flex;align-items:center;gap:10px}.privacy-pill,.icon-btn{border:1px solid var(--line);background:#171c28;border-radius:999px;color:var(--muted);padding:8px 13px}.privacy-pill{font-size:12px}.privacy-pill i{display:inline-block;width:7px;height:7px;background:var(--mint);border-radius:50%;margin-right:7px}.icon-btn{border-radius:12px;padding:8px 12px;color:var(--text)}.hero{text-align:center;padding:81px 16px 38px}.eyebrow{color:var(--mint);font-size:11px;font-weight:750;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(38px,6vw,62px);letter-spacing:-.055em;line-height:1.04;margin:15px 0 12px}.hero h1 span{color:var(--mint)}.hero p{color:var(--muted);margin:0 auto;max-width:490px;font-size:16px}.search-wrap{max-width:760px;margin:32px auto 0}.searchbox{display:flex;align-items:center;gap:12px;padding:8px 9px 8px 18px;background:#1a202d;border:1px solid #394256;border-radius:18px;box-shadow:0 18px 60px #0004;transition:border-color .2s}.searchbox:focus-within{border-color:#a7f3d088}.search-icon{font-size:20px;color:var(--muted)}.searchbox input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:var(--text);padding:10px 0}.searchbox input::placeholder{color:#7d8799}.go{background:var(--mint);border:0;border-radius:12px;padding:11px 20px;color:#13241f;font-weight:750}.hint{font-size:12px;color:#818b9d;text-align:left;padding:10px 4px}.hint kbd{font:inherit;color:#c5ccda;background:#252c3b;border:1px solid #343c4d;padding:2px 6px;border-radius:5px}.notice{display:none;margin:18px auto 0;max-width:760px;padding:13px 16px;border:1px solid #63404b;background:#291d28;border-radius:12px;color:#ffd2d9;text-align:left}.notice.show{display:block}.notice strong{color:var(--danger)}.status{margin:0 auto 54px;max-width:760px;padding:13px 16px;border:1px solid #30394b;background:#161b27;border-radius:12px;color:#adb7c8;display:flex;gap:11px;align-items:flex-start;font-size:13px}.status .dot{color:var(--pink);font-size:16px;line-height:1.2}.status strong{color:#e6eaf2}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:linear-gradient(145deg,#1a202d,#171c27);border:1px solid var(--line);border-radius:18px;padding:20px;min-height:205px}.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.card-title{font-size:14px;font-weight:700;display:flex;align-items:center;gap:9px}.card-title .ico{color:var(--mint);font-size:16px}.subtle{font-size:11px;color:#818b9d}.empty{height:125px;display:grid;place-items:center;text-align:center;color:#818b9d;font-size:13px}.empty span{display:block;font-size:24px;margin-bottom:4px;opacity:.7}.list{display:grid;gap:7px}.item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#202635;border:1px solid #2b3343;border-radius:10px;padding:9px 11px;font-size:13px}.item-main{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#dce1ec}.item-meta{font-size:11px;color:#8792a5;white-space:nowrap}.remove{background:none;border:0;color:#7f8a9e;padding:2px 5px}.remove:hover{color:var(--danger)}.clear{border:0;background:none;color:#8994a7;font-size:11px}.clear:hover{color:var(--text)}footer{text-align:center;color:#687386;font-size:11px;margin-top:27px}
+		.settings-overlay{position:fixed;inset:0;background:#080a10b8;display:none;place-items:center;padding:20px;z-index:5}.settings-overlay.open{display:grid}.settings{width:min(520px,100%);background:#191e2a;border:1px solid #364054;border-radius:20px;padding:23px;box-shadow:0 24px 90px #0009}.settings-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}.settings h2{margin:0;font-size:20px}.settings p{color:var(--muted);font-size:13px;margin:6px 0 18px}.setting-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 0;border-top:1px solid var(--line)}.setting-row strong{font-size:14px}.setting-row small{display:block;color:var(--muted);font-size:12px;margin-top:4px;max-width:350px}.switch{appearance:none;width:44px;height:25px;border:0;border-radius:99px;background:#434b5b;position:relative;flex:none;transition:.2s}.switch:after{content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:white;transition:.2s}.switch:checked{background:#75cfae}.switch:checked:after{left:22px;background:#11251e}.close{font-size:20px;line-height:1;border:0;background:none;color:var(--muted);padding:6px}.storage-note{border:1px solid #30394b;background:#151a25;border-radius:10px;padding:11px 12px;color:#98a3b6;font-size:12px}.storage-note strong{color:#dfe5ef}
+		.setting-input{width:min(270px,48%);min-width:170px;background:#111621;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:9px 10px}.browser{display:none;margin:-28px auto 54px;max-width:1000px;background:#171c27;border:1px solid var(--line);border-radius:16px;overflow:hidden}.browser.open{display:block}.browser-bar{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line)}.browser-bar button{border:1px solid var(--line);background:#202635;border-radius:8px;padding:6px 10px}.browser-address{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:12px}.browser iframe{display:block;width:100%;height:min(72vh,760px);border:0;background:white}.status.error{border-color:#63404b;color:#ffd2d9}.status.ready .dot{color:var(--mint)}
+		@media(max-width:680px){.shell{padding:18px 16px 40px}.hero{padding-top:59px}.grid{grid-template-columns:1fr;gap:12px}.status{margin-bottom:35px}.privacy-pill{display:none}.searchbox{gap:8px;padding-left:13px}.go{padding:10px 14px}.card{min-height:185px}.browser{margin:-16px auto 35px}.browser iframe{height:65vh}.setting-input{width:55%;min-width:0}}
+	</style>
+</head>
+<body>
+	<main class="shell">
+		<header class="topbar">
+			<div class="brand"><div class="logo" aria-hidden="true">◡</div>jelly</div>
+			<div class="top-actions"><span class="privacy-pill"><i></i>Local data stays in this browser</span><button class="icon-btn" id="settingsOpen" aria-label="Open settings">⚙ <span>Settings</span></button></div>
+		</header>
+		<section class="hero" aria-labelledby="title">
+			<div class="eyebrow">A quieter corner of the web</div>
+			<h1 id="title">Browse with <span>peace of mind.</span></h1>
+			<p>Jelly keeps your bookmarks and recent activity on this device. Load sites in a private Scramjet-powered frame.</p>
+			<form class="search-wrap" id="browseForm">
+				<div class="searchbox"><span class="search-icon" aria-hidden="true">⌕</span><input id="address" type="text" placeholder="Enter a web address or search" autocomplete="off" aria-label="Web address or search"><button class="go" type="submit">Browse ↗</button></div>
+				<div class="hint">Press <kbd>Enter</kbd> to load a site through Scramjet</div>
+			</form>
+			<div class="notice" id="blockedNotice" role="status"><strong>Search blocked.</strong> Young browsing is on, and this request matched a blocked term. You can change this in Settings.</div>
+		</section>
+		<div class="status" id="runtimeStatus" role="status" aria-live="polite"><span class="dot">●</span><div><strong>Scramjet is ready</strong><br>Start Jelly with <code>npm start</code> to serve the Scramjet runtime and Wisp connection.</div></div>
+		<section class="browser" id="browser" aria-label="Scramjet browser">
+			<div class="browser-bar"><button type="button" id="back" aria-label="Go back">←</button><button type="button" id="forward" aria-label="Go forward">→</button><button type="button" id="reload" aria-label="Reload page">↻</button><span class="browser-address" id="currentAddress"></span><button type="button" id="bookmarkCurrent" aria-label="Bookmark current page">☆</button></div>
+			<iframe id="proxyFrame" title="Scramjet site" referrerpolicy="no-referrer"></iframe>
+		</section>
+		<section class="grid" aria-label="Your browsing data">
+			<article class="card"><div class="card-head"><div class="card-title"><span class="ico">☆</span>Bookmarks</div><span class="subtle" id="bookmarkCount">0 saved</span></div><div id="bookmarks" class="empty"><div><span>☆</span>Your saved pages will appear here</div></div></article>
+			<article class="card"><div class="card-head"><div class="card-title"><span class="ico">◷</span>Recent activity</div><button class="clear" id="clearHistory">Clear history</button></div><div id="history" class="empty"><div><span>◷</span>Your recent requests will appear here</div></div></article>
+		</section>
+		<footer>Jelly · Your saved data is stored locally in this browser, not in a codespace file.</footer>
+	</main>
+	<div class="settings-overlay" id="settingsOverlay" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+		<section class="settings"><div class="settings-head"><h2 id="settingsTitle">Settings</h2><button class="close" id="settingsClose" aria-label="Close settings">×</button></div><p>Choose what Jelly keeps on this device.</p>
+			<div class="setting-row"><div><strong>Young browsing</strong><small>Block searches containing common adult-content terms. This is a basic query filter, not a site or content filter.</small></div><input class="switch" id="youngToggle" type="checkbox" role="switch" aria-label="Young browsing"></div>
+			<div class="setting-row"><div><strong>Local history</strong><small>Keep recent requests in this browser's local storage. Clear it any time from the home screen.</small></div><input class="switch" id="historyToggle" type="checkbox" role="switch" aria-label="Save local history"></div>
+			<div class="setting-row"><div><strong>Wisp server</strong><small>Jelly provides Wisp at the same origin as this page.</small></div><code id="wispEndpoint"></code></div>
+			<div class="storage-note"><strong>Privacy note</strong><br>Start Jelly with <code>npm start</code>. Browsing traffic goes through the local Scramjet/Wisp runtime; bookmarks, settings, and history stay in this browser.</div>
+		</section>
+	</div>
+	<script>
+		(()=>{
+			const $=s=>document.querySelector(s), get=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('jelly.'+key))??fallback}catch{return fallback}}, put=(key,value)=>{try{localStorage.setItem('jelly.'+key,JSON.stringify(value))}catch{}};
+			const blockedTerms=/\b(porn|xxx|hentai|erotic|sex tape|nude|nudes|adult video)\b/i;
+			let bookmarks=get('bookmarks',[]), history=get('history',[]), young=get('young',true), saveHistory=get('saveHistory',true), controller=null, frame=null, initPromise=null, currentSite='';
+			const scriptLoads=new Map();
+			const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+			$('#youngToggle').checked=young;$('#historyToggle').checked=saveHistory;
+			$('#wispEndpoint').textContent=`${location.protocol==='https:'?'wss:':'ws:'}//${location.host}/wisp/`;
+			const status=$('#runtimeStatus');
+			function setStatus(title,message,error=false){status.classList.toggle('error',error);status.classList.toggle('ready',!error);status.innerHTML=`<span class="dot">●</span><div><strong>${esc(title)}</strong><br>${esc(message)}</div>`}
+			function render(){
+				const b=$('#bookmarks'),h=$('#history');$('#bookmarkCount').textContent=`${bookmarks.length} saved`;
+				b.className=bookmarks.length?'list':'empty';b.innerHTML=bookmarks.length?bookmarks.map((x,i)=>`<div class="item"><button class="clear item-main" data-open-url="${esc(x)}" title="${esc(x)}">${esc(x)}</button><button class="remove" data-remove-bookmark="${i}" aria-label="Remove bookmark">×</button></div>`).join():'<div><span>☆</span>Your saved pages will appear here</div>';
+				h.className=history.length?'list':'empty';h.innerHTML=history.length?history.slice(0,8).map((x,i)=>`<div class="item"><button class="clear item-main" data-open-url="${esc(x.url||x.text)}" title="${esc(x.text)}">${esc(x.text)}</button><span class="item-meta">${esc(x.time)}</span><button class="remove" data-bookmark-history="${i}" aria-label="Bookmark request">☆</button></div>`).join():'<div><span>◷</span>Your recent requests will appear here</div>';
+			}
+			render();
+			$('#settingsOpen').addEventListener('click',()=>$('#settingsOverlay').classList.add('open'));
+			$('#settingsClose').addEventListener('click',()=>$('#settingsOverlay').classList.remove('open'));
+			$('#settingsOverlay').addEventListener('click',e=>{if(e.target===$('#settingsOverlay'))$('#settingsOverlay').classList.remove('open')});
+			$('#youngToggle').addEventListener('change',e=>{young=e.target.checked;put('young',young)});
+			$('#historyToggle').addEventListener('change',e=>{saveHistory=e.target.checked;put('saveHistory',saveHistory);if(!saveHistory){history=[];put('history',history);render()}});
+			$('#clearHistory').addEventListener('click',()=>{history=[];put('history',history);render()});
+			document.addEventListener('click',e=>{const rb=e.target.closest('[data-remove-bookmark]'),bh=e.target.closest('[data-bookmark-history]'),open=e.target.closest('[data-open-url]');if(rb){bookmarks.splice(+rb.dataset.removeBookmark,1);put('bookmarks',bookmarks);render()}if(bh){const item=history[+bh.dataset.bookmarkHistory],url=item?.url||item?.text;if(url&&!bookmarks.includes(url)){bookmarks.unshift(url);put('bookmarks',bookmarks);render()}}if(open)loadSite(open.dataset.openUrl,open.dataset.openUrl)});
+			function normalizeAddress(text){if(/^[a-z][a-z\d+.-]*:/i.test(text)){const url=new URL(text);if(!['http:','https:'].includes(url.protocol))throw new Error('Only http:// and https:// sites can be loaded.');return url.href}if(/\s/.test(text)||!text.includes('.'))return `https://www.google.com/search?q=${encodeURIComponent(text)}`;return new URL(`https://${text}`).href}
+			function loadScript(src){if(scriptLoads.has(src))return scriptLoads.get(src);const promise=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=src;script.onload=resolve;script.onerror=()=>{script.remove();reject(new Error(`Could not load ${src}. Start Jelly with npm start to serve the Scramjet runtime.`))};document.head.append(script)});scriptLoads.set(src,promise);promise.catch(()=>scriptLoads.delete(src));return promise}
+			async function initialize(){
+				if(controller)return;
+				if(initPromise)return initPromise;
+				initPromise=(async()=>{
+					if(!window.isSecureContext||!('serviceWorker'in navigator))throw new Error('Scramjet requires HTTPS (or localhost) and service-worker support.');
+					await loadScript('/bootstrap-init.js');
+					if(typeof window.initBootstrap!=='function')throw new Error('Scramjet bootstrap did not initialize. Start Jelly with npm start.');
+					const nextController=await window.initBootstrap();
+					const nextFrame=nextController.createFrame($('#proxyFrame'));controller=nextController;frame=nextFrame;
+				})().catch(error=>{initPromise=null;throw error});
+				return initPromise;
+			}
+			async function loadSite(text,address=text){
+				try{
+					setStatus('Connecting to Scramjet','Loading the proxy runtime and connecting to your Wisp server.');
+					await initialize();const url=normalizeAddress(address);frame.go(url);currentSite=url;$('#currentAddress').textContent=url;$('#browser').classList.add('open');setStatus('Site request sent','The site is loading through your configured Wisp server.');
+					if(saveHistory){history.unshift({text,time:new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),url});history=history.slice(0,30);put('history',history);render()}
+				}catch(error){setStatus('Could not load site',error.message||'Scramjet initialization failed.',true)}
+			}
+			$('#browseForm').addEventListener('submit',e=>{e.preventDefault();const text=$('#address').value.trim();if(!text)return;const notice=$('#blockedNotice');if(young&&blockedTerms.test(text)){notice.classList.add('show');return}notice.classList.remove('show');$('#address').value='';loadSite(text,text)});
+			$('#back').addEventListener('click',()=>frame?.back());$('#forward').addEventListener('click',()=>frame?.forward());$('#reload').addEventListener('click',()=>frame?.reload());
+			$('#bookmarkCurrent').addEventListener('click',()=>{if(currentSite&&!bookmarks.includes(currentSite)){bookmarks.unshift(currentSite);put('bookmarks',bookmarks);render()}});
+			$('#address').addEventListener('input',()=>$('#blockedNotice').classList.remove('show'));
+			document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#settingsOverlay').classList.remove('open')});
+		})();
+	</script>
+</body>
+</html>
